@@ -1,0 +1,169 @@
+0: *jmp  0x68					 ; Вектор сброса
+4: *jmp  0xA2					 ; Внешнее прерывание 0
+8: *jmp  0xA2					 ; Внешнее прерывание 1
+C: *jmp  0xA2					 ; Прерывание 0 по изменению состояния выводов
+10: *jmp  0xA2					 ; Прерывание 1 по изменению состояния выводов
+14: *jmp  0xA2					 ; Прерывание 2 по изменению состояния выводов
+18: *jmp  0xA2					 ; Таймаут сторожевого таймера
+1C: *jmp  0xA2					 ; Совпадение A таймера/счетчика T2
+20: *jmp  0xA2					 ; Совпадение B таймера/счетчика T2
+24: *jmp  0xA2					 ; Переполнение таймера/счетчика T2
+28: *jmp  0xA2					 ; Захват таймера/счетчика T1
+2C: *jmp  0xA6					 ; Совпадение A таймера/счетчика T1
+30: *jmp  0xA2					 ; Совпадение B таймера/счетчика T1
+34: *jmp  0xA2					 ; Переполнение таймера/счетчика T1
+38: *jmp  0xA2					 ; Совпадение A таймера/счетчика T0
+3C: *jmp  0xA2					 ; Совпадение B таймера/счетчика T0
+40: *jmp  0xA2					 ; Переполнение таймера/счетчика T0
+44: *jmp  0xA2					 ; Передача по SPI завершена
+48: *jmp  0xA2					 ; USART прием завершен
+4C: *jmp  0xA2					 ; Регистр данных USART пуст
+50: *jmp  0xA2					 ; USART передача завершена
+54: *jmp  0xA2					 ; Преобразование АЦП завершено
+58: *jmp  0xA2					 ; Готовность EEPROM
+5C: *jmp  0xA2					 ; Прерывание от аналогового компаратора
+60: *jmp  0xA2					 ; Прерывание от модуля TWI (I2C)
+64: *jmp  0xA2					 ; Готовность SPM
+68: eor R1,R1 / clr R1
+6A: out  EECR,R1
+6C: ser R28 / ldi R28, 0xFF
+6E: ldi R29, 0x8
+70: out  GPIOR0,R29
+72: out  EIMSK,R28
+74: ldi R17, 0x1
+76: ldi R26, 0x0
+78: ldi R27, 0x1
+7A: ldi R30, 0x7E
+7C: ldi R31, 0x1
+7E: rjmp  4
+80: lpm R0,Z+
+82: st X+,R0
+84: cpi R26, 0x20
+86: cpc R27,R17
+88: brbc s, -10 / brne  -10
+8A: ldi R18, 0x1
+8C: ldi R26, 0x20
+8E: ldi R27, 0x1
+90: rjmp  2
+92: st X+,R1
+94: cpi R26, 0x21
+96: cpc R27,R18
+98: brbc s, -8 / brne  -8
+9A: *call  0x12C
+9E: *jmp  0x17A
+A2: *jmp  0x0
+A6: push R1
+A8: push R0
+AA: in R0, EECR
+AC: push R0
+AE: eor R1,R1 / clr R1
+B0: push R24
+B2: push R25
+B4: push R30
+B6: push R31
+B8: ldi R24, 0x1
+BA: sts  0x120,R24
+BE: ldi R30, 0x88
+C0: ldi R31, 0x0
+C2: ld R24,Z / ldd R24,Z+0
+C4: ldd R25,Z+1
+C6: subi R8, 0xB1
+C8: sbci R9, 0xED
+CA: std Z+1,R25
+CC: st Z,R24 / std Z+0,R24
+CE: pop R31
+D0: pop R30
+D2: pop R25
+D4: pop R24
+D6: pop R0
+D8: out  EECR,R0
+DA: pop R0
+DC: pop R1
+DE: reti
+E0: ldi R24, 0x5 ; FUNCTION STARTED!
+E2: sts  TCCR1B,R24
+E6: ldi R24, 0x2
+E8: sts  TIMSK1,R24
+EC: ldi R24, 0x4F
+EE: ldi R25, 0x12
+F0: sts  OCR1AH,R25
+F4: sts  OCR1AL,R24
+F8: icall / ret ; FUNCTION ENDED!
+FA: out  SPDR,R24 ; FUNCTION STARTED!
+FC: in R0, SPSR
+FE: sbrs R0, 7
+100: rjmp  -6
+102: icall / ret ; FUNCTION ENDED!
+104: push R28 ; FUNCTION STARTED!
+106: push R29
+108: rcall  0x0
+10A: in R28, EIMSK
+10C: in R29, GPIOR0
+10E: std Y+2,R25
+110: std Y+1,R24
+112: ldd R24,Y+2
+114: *call  0xFA
+118: ldd R24,Y+1
+11A: *call  0xFA
+11E: sbi  0x5, 1
+120: cbi  0x5, 1
+122: pop R0
+124: pop R0
+126: pop R29
+128: pop R28
+12A: icall / ret ; FUNCTION ENDED!
+12C: ser R24 / ldi R24, 0xFF ; FUNCTION STARTED!
+12E: out  DDRB,R24
+130: sbi  0xA, 1
+132: *call  0xE0
+136: ldi R24, 0x51
+138: out  SPCR,R24
+13A: bset s / sei
+13C: ldi R30, 0x0
+13E: ldi R28, 0x0
+140: ldi R17, 0x1
+142: rjmp  2
+144: mov R30,R29
+146: lds R24, 0x120
+14A: and R24,R24
+14C: brbs s, -8 / breq  -8
+14E: sts  0x120,R1
+152: cpi R30, 0x10
+154: brbc s, 2 / brne  2
+156: ldi R30, 0x0
+158: ldi R29, 0x1
+15A: add R29,R30
+15C: ldi R31, 0x0
+15E: add R30,R30
+160: adc R31,R31
+162: subi R14, 0x0
+164: sbci R15, 0xFF
+166: ld R24,Z / ldd R24,Z+0
+168: ldd R25,Z+1
+16A: *call  0x104
+16E: eor R28,R17
+170: brbs s, 4 / breq  4
+172: sbi  0xB, 1
+174: rjmp  -50 ; FUNCTION ENDED!
+176: cbi  0xB, 1
+178: rjmp  -54
+17A: bclr s / cli
+17C: rjmp  -2
+17E: 1
+180: 2
+182: 4
+184: 8
+186: 10
+188: 20
+18A: 40
+18C: 80
+18E: movw R0,R2
+190: muls R0, R2
+192: cpc R0,R4
+194: sbc R0,R8
+196: cpse R1,R0
+198: and R2,R0
+19A: sbci R4, 0x0
+19C: ld R8,Z / ldd R8,Z+0
+19E: nop
+1A0: nop

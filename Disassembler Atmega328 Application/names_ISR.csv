@@ -1,0 +1,27 @@
+№;Адрес;Источник;Описание;Вектор;
+1;0;RESET;Вектор сброса;;0
+2;4;INT0;Внешнее прерывание 0;INT0_vect;4
+3;8;INT1;Внешнее прерывание 1;INT1_vect;8
+4;C;PCINT0;Прерывание 0 по изменению состояния выводов;PCINT0_vect;12
+5;10;PCINT1;Прерывание 1 по изменению состояния выводов;PCINT1_vect;16
+6;14;PCINT2;Прерывание 2 по изменению состояния выводов;PCINT2_vect;20
+7;18;WDT;Таймаут сторожевого таймера;WDT_vect;24
+8;1C;TIMER2_COMPA;Совпадение A таймера/счетчика T2;TIMER2_COMPA_vect;28
+9;20;TIMER2_COMPB;Совпадение B таймера/счетчика T2;TIMER2_COMPB_vect;32
+10;24;TIMER2_OVF;Переполнение таймера/счетчика T2;TIMER2_OVF_vect;36
+11;28;TIMER1_CAPT;Захват таймера/счетчика T1;TIMER1_CAPT_vect;40
+12;2C;TIMER1_COMPA;Совпадение A таймера/счетчика T1;TIMER1_COMPA_vect;44
+13;30;TIMER1_COMPB;Совпадение B таймера/счетчика T1;TIMER1_COMPB_vect;48
+14;34;TIMER1_OVF;Переполнение таймера/счетчика T1;TIMER1_OVF_vect;52
+15;38;TIMER0_COMPA;Совпадение A таймера/счетчика T0;TIMER0_COMPA_vect;56
+16;3C;TIMER0_COMPB;Совпадение B таймера/счетчика T0;TIMER0_COMPB_vect;60
+17;40;TIMER0_OVF;Переполнение таймера/счетчика T0;TIMER0_OVF_vect;64
+18;44;SPI STC;Передача по SPI завершена;SPI_STC_vect;68
+19;48;USART_RX;USART прием завершен;USART_RX_vect;72
+20;4C;USART_UDRE;Регистр данных USART пуст;USART_UDRE_vect;76
+21;50;USART_TX;USART передача завершена;USART_TX_vect;80
+22;54;ADC;Преобразование АЦП завершено;ADC_vect;84
+23;58;EE READY;Готовность EEPROM;EE_READY_vect;88
+24;5C;ANALOG COMP;Прерывание от аналогового компаратора;ANALOG_COMP_vect;92
+25;60;TWI;Прерывание от модуля TWI (I2C);TWI_vect;96
+26;64;SPM READY;Готовность SPM;SPM_READY_vect;100
